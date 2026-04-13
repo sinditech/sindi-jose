@@ -3,10 +3,9 @@
  */
 package za.co.sindi.jsonweb.util;
 
-import za.co.sindi.codec.Base64Codec;
-import za.co.sindi.codec.BinaryCodec;
-import za.co.sindi.codec.exception.DecodingException;
-import za.co.sindi.codec.exception.EncodingException;
+import java.util.Base64;
+import java.util.Base64.Decoder;
+import java.util.Base64.Encoder;
 
 /**
  * @author Bienfait Sindi
@@ -15,9 +14,8 @@ import za.co.sindi.codec.exception.EncodingException;
  */
 public final class Base64URLUtils {
 
-	private static final BinaryCodec BASE64_CODEC = Base64Codec.getBase64UrlSafeCodec().withoutPadding();
-//	private static final Encoder BASE64_ENCODER = Base64.getUrlEncoder();
-//	private static final Decoder BASE64_DECODER = Base64.getUrlDecoder();
+	private static final Encoder BASE64_ENCODER = Base64.getUrlEncoder().withoutPadding();
+	private static final Decoder BASE64_DECODER = Base64.getUrlDecoder();
 	
 	/**
 	 * 
@@ -31,16 +29,16 @@ public final class Base64URLUtils {
 	/* (non-Javadoc)
 	 * @see za.co.sindi.codec.BinaryEncoder#encode(byte[])
 	 */
-	public static byte[] base64UrlEncode(byte[] data) throws EncodingException {
+	public static byte[] base64UrlEncode(byte[] data) {
 		// TODO Auto-generated method stub
-		return BASE64_CODEC.encode(data);
+		return BASE64_ENCODER.encode(data);
 	}
 
 	/* (non-Javadoc)
 	 * @see za.co.sindi.codec.BinaryDecoder#decode(byte[])
 	 */
-	public static byte[] base64UrlDecode(byte[] data) throws DecodingException {
+	public static byte[] base64UrlDecode(byte[] data) {
 		// TODO Auto-generated method stub
-		return BASE64_CODEC.decode(data);
+		return BASE64_DECODER.decode(data);
 	}
 }

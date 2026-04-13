@@ -3,7 +3,7 @@
  */
 package za.co.sindi.jsonweb.jose.jwt.impl;
 
-import za.co.sindi.jsonweb.NumericDate;
+import za.co.sindi.jsonweb.NumericInstant;
 import za.co.sindi.jsonweb.StringOrURI;
 import za.co.sindi.jsonweb.jose.jwt.JWTClaimsObjectBuilder;
 
@@ -56,7 +56,7 @@ public class DefaultJWTClaimsObjectBuilder implements JWTClaimsObjectBuilder {
 	 * @see za.co.sindi.jsonweb.jose.jwt.JWTClaimsObjectBuilder#setExpirationTime(za.co.sindi.jsonweb.NumericDate)
 	 */
 	@Override
-	public JWTClaimsObjectBuilder setExpirationTime(NumericDate expirationTime) {
+	public JWTClaimsObjectBuilder setExpirationTime(NumericInstant expirationTime) {
 		// TODO Auto-generated method stub
 		jwtClaims.setExpirationTime(expirationTime);
 		return this;
@@ -66,7 +66,7 @@ public class DefaultJWTClaimsObjectBuilder implements JWTClaimsObjectBuilder {
 	 * @see za.co.sindi.jsonweb.jose.jwt.JWTClaimsObjectBuilder#setNotBefore(za.co.sindi.jsonweb.NumericDate)
 	 */
 	@Override
-	public JWTClaimsObjectBuilder setNotBefore(NumericDate notBefore) {
+	public JWTClaimsObjectBuilder setNotBefore(NumericInstant notBefore) {
 		// TODO Auto-generated method stub
 		jwtClaims.setNotBefore(notBefore);
 		return this;
@@ -76,7 +76,7 @@ public class DefaultJWTClaimsObjectBuilder implements JWTClaimsObjectBuilder {
 	 * @see za.co.sindi.jsonweb.jose.jwt.JWTClaimsObjectBuilder#setIssuedAt(za.co.sindi.jsonweb.NumericDate)
 	 */
 	@Override
-	public JWTClaimsObjectBuilder setIssuedAt(NumericDate issuedAt) {
+	public JWTClaimsObjectBuilder setIssuedAt(NumericInstant issuedAt) {
 		// TODO Auto-generated method stub
 		jwtClaims.setIssuedAt(issuedAt);
 		return this;

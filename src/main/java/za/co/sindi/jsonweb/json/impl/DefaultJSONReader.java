@@ -7,8 +7,8 @@ import java.io.IOException;
 import java.io.Reader;
 
 import net.sf.json.JSONSerializer;
-import za.co.sindi.common.utils.IOUtils;
-import za.co.sindi.common.utils.PreConditions;
+import za.co.sindi.commons.utils.IOUtils;
+import za.co.sindi.commons.utils.Preconditions;
 import za.co.sindi.jsonweb.json.JSONArray;
 import za.co.sindi.jsonweb.json.JSONObject;
 import za.co.sindi.jsonweb.json.JSONReader;
@@ -28,7 +28,7 @@ public class DefaultJSONReader implements JSONReader {
 	 */
 	public DefaultJSONReader(Reader reader) throws IOException {
 		super();
-		PreConditions.checkArgument(reader != null, "A reader cannot be null.");
+		Preconditions.checkArgument(reader != null, "A reader cannot be null.");
 		jsonString = IOUtils.toString(reader);
 	}
 

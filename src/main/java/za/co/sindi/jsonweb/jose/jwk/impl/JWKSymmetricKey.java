@@ -8,7 +8,7 @@ import java.security.GeneralSecurityException;
 import javax.crypto.SecretKey;
 import javax.crypto.spec.SecretKeySpec;
 
-import za.co.sindi.common.utils.Strings;
+import za.co.sindi.commons.utils.Strings;
 import za.co.sindi.jsonweb.jose.jwa.Algorithm;
 import za.co.sindi.jsonweb.jose.jwk.AbstractSymmetricJWK;
 import za.co.sindi.jsonweb.jose.jwk.SecretJWK;
@@ -28,23 +28,6 @@ public class JWKSymmetricKey extends AbstractSymmetricJWK implements SymmetricJW
 		super();
 		// TODO Auto-generated constructor stub
 	}
-	
-//	/**
-//	 * @param keyValue
-//	 */
-//	public JWKSymmetricKey(Base64URLBytes keyValue) {
-//		super(keyValue);
-//		// TODO Auto-generated constructor stub
-//	}
-//
-//	/**
-//	 * @param keyValue
-//	 * @param algorithm
-//	 */
-//	public JWKSymmetricKey(Base64URLBytes keyValue, Algorithm algorithm) {
-//		super(keyValue, algorithm);
-//		// TODO Auto-generated constructor stub
-//	}
 
 	/* (non-Javadoc)
 	 * @see za.co.sindi.jsonweb.jose.jwk.SecretJWK#toJCASecretKey()

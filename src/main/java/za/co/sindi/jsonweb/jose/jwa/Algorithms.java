@@ -7,8 +7,8 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 
-import za.co.sindi.common.utils.PreConditions;
-import za.co.sindi.common.utils.Strings;
+import za.co.sindi.commons.utils.Preconditions;
+import za.co.sindi.commons.utils.Strings;
 import za.co.sindi.jsonweb.jose.jwe.EncryptionAlgorithm;
 import za.co.sindi.jsonweb.jose.jwe.JWEAlgorithm;
 import za.co.sindi.jsonweb.jose.jws.JWSAlgorithm;
@@ -76,8 +76,8 @@ public class Algorithms {
 	
 	@SuppressWarnings("unchecked")
 	public static <T extends Algorithm> T getAlgorithm(final String jwaAlgorithmName) {
-		PreConditions.checkArgument(!Strings.isNullOrEmpty(jwaAlgorithmName), "No JWA Algorithm name was provided.");
-		PreConditions.checkArgument(ALGORITHMS.containsKey(jwaAlgorithmName), "Algorithm name '" + jwaAlgorithmName + "' does not exist.");
+		Preconditions.checkArgument(!Strings.isNullOrEmpty(jwaAlgorithmName), "No JWA Algorithm name was provided.");
+		Preconditions.checkArgument(ALGORITHMS.containsKey(jwaAlgorithmName), "Algorithm name '" + jwaAlgorithmName + "' does not exist.");
 		return (T) ALGORITHMS.get(jwaAlgorithmName);
 	}
 }

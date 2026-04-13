@@ -3,13 +3,12 @@
  */
 package za.co.sindi.jsonweb.jose.jws.impl;
 
-import za.co.sindi.common.utils.Strings;
-
 import java.security.Key;
 
-import za.co.sindi.common.utils.PreConditions;
+import za.co.sindi.commons.utils.Preconditions;
+import za.co.sindi.commons.utils.Strings;
+import za.co.sindi.jsonweb.jose.JOSEConstants;
 import za.co.sindi.jsonweb.jose.jws.JWSAlgorithm;
-import za.co.sindi.jsonweb.jose.jws.JWSConstants;
 import za.co.sindi.jsonweb.jose.jws.JWSDeserialization;
 import za.co.sindi.jsonweb.jose.jws.JWSException;
 import za.co.sindi.jsonweb.jose.jws.JWSJOSEHeader;
@@ -75,9 +74,9 @@ public class JWSCompactDeserialization extends JWSDeserialization {
 	}
 
 	public void deserialize(final String encodedJwsString, final Key key) throws JWSException {
-		PreConditions.checkArgument(!Strings.isNullOrEmpty(encodedJwsString), "No JWS Compact Serialized string was provided.");
-		String[] jwsEncodedStringParts = encodedJwsString.split("\\" + JWSConstants.JWS_APPEND_SEPARATOR);
-//		PreConditions.checkState(jwsEncodedStringParts.length == 3, "The JWS Compact Serialized string has only " + jwsEncodedStringParts.length + " parts instead of 3.");
+		Preconditions.checkArgument(!Strings.isNullOrEmpty(encodedJwsString), "No JWS Compact Serialized string was provided.");
+		String[] jwsEncodedStringParts = encodedJwsString.split("\\" + JOSEConstants.JOSE_COMPACT_CONCATENATION_SEPARATOR);
+//		Preconditions.checkState(jwsEncodedStringParts.length == 3, "The JWS Compact Serialized string has only " + jwsEncodedStringParts.length + " parts instead of 3.");
 		
 		try {
 			jwsJOSEHeader = decodeJwsJoseHeader(jwsEncodedStringParts[0]);
@@ -92,7 +91,7 @@ public class JWSCompactDeserialization extends JWSDeserialization {
 				
 				payloadDetached = jwsEncodedStringParts.length == 1;
 			} else {
-				PreConditions.checkArgument(!JWSAlgorithm.NONE.equals(jwsJOSEHeader.getAlgorithm()) && key != null, "No cryptographic key was specified.");
+				Preconditions.checkArgument(!JWSAlgorithm.NONE.equals(jwsJOSEHeader.getAlgorithm()) && key != null, "No cryptographic key was specified.");
 				payloadDetached = Strings.isNullOrEmpty(jwsEncodedStringParts[1]);
 			}
 			

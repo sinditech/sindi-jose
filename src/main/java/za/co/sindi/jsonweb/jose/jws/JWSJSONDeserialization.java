@@ -6,7 +6,7 @@ package za.co.sindi.jsonweb.jose.jws;
 import java.io.StringReader;
 import java.security.Key;
 
-import za.co.sindi.common.utils.PreConditions;
+import za.co.sindi.commons.utils.Preconditions;
 import za.co.sindi.jsonweb.jose.jws.impl.DefaultJWSObjectReader;
 import za.co.sindi.jsonweb.json.JSONObject;
 import za.co.sindi.jsonweb.json.JSONReader;
@@ -30,7 +30,7 @@ public abstract class JWSJSONDeserialization extends JWSDeserialization {
 				jwsJOSEHeader = jwsObjectReader.readObject(mergedJSONObject);
 			}
 			
-			PreConditions.checkState(jwsJOSEHeader.getAlgorithm() != null, "No JWS Algorithm was found.");
+			Preconditions.checkState(jwsJOSEHeader.getAlgorithm() != null, "No JWS Algorithm was found.");
 			return JWSAlgorithm.NONE.equals(jwsJOSEHeader.getAlgorithm()) ? true : verifyJwsSignature(jwsJOSEHeader, jwsPayload, key, base64UrlDecode(encodedJwsSignature));
 		} catch (Exception e) {
 			// TODO Auto-generated catch block

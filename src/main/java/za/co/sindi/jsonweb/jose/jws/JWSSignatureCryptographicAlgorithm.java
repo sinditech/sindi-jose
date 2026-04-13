@@ -14,7 +14,7 @@ import java.security.PublicKey;
 import java.security.Security;
 import java.security.Signature;
 
-import za.co.sindi.common.utils.PreConditions;
+import za.co.sindi.commons.utils.Preconditions;
 
 /**
  * @author Bienfait Sindi
@@ -61,8 +61,8 @@ public abstract class JWSSignatureCryptographicAlgorithm extends AbstractJWSCryp
 //	@Override
 	protected void validateSignatureKey(Key key) {
 		// TODO Auto-generated method stub
-		PreConditions.checkArgument(key != null, "A Signature key is required.");
-		PreConditions.checkArgument(key instanceof PrivateKey, "A Private Key Signature is required.");
+		Preconditions.checkArgument(key != null, "A Signature key is required.");
+		Preconditions.checkArgument(key instanceof PrivateKey, "A Private Key Signature is required.");
 	}
 
 	/* (non-Javadoc)
@@ -71,8 +71,8 @@ public abstract class JWSSignatureCryptographicAlgorithm extends AbstractJWSCryp
 //	@Override
 	protected void validateVerificationKey(Key key) {
 		// TODO Auto-generated method stub
-		PreConditions.checkArgument(key != null, "A Signature key is required.");
-		PreConditions.checkArgument(key instanceof PublicKey, "A Public Key Signature key is required.");
+		Preconditions.checkArgument(key != null, "A Signature key is required.");
+		Preconditions.checkArgument(key instanceof PublicKey, "A Public Key Signature key is required.");
 	}
 
 	/* (non-Javadoc)

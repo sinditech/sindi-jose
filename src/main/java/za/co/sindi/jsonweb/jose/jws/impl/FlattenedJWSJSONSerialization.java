@@ -6,8 +6,7 @@ package za.co.sindi.jsonweb.jose.jws.impl;
 import java.security.GeneralSecurityException;
 import java.security.Key;
 
-import za.co.sindi.codec.Strings;
-import za.co.sindi.common.utils.PreConditions;
+import za.co.sindi.commons.utils.Preconditions;
 import za.co.sindi.jsonweb.jose.jwk.PrivateJWK;
 import za.co.sindi.jsonweb.jose.jws.JWSException;
 import za.co.sindi.jsonweb.jose.jws.JWSJOSEHeader;
@@ -17,7 +16,8 @@ import za.co.sindi.jsonweb.jose.jws.JWSUtils;
 import za.co.sindi.jsonweb.json.JSONBuilderFactory;
 import za.co.sindi.jsonweb.json.JSONObject;
 import za.co.sindi.jsonweb.json.JSONObjectBuilder;
-import za.co.sindi.jsonweb.json.impl.DefaultJSONBuilderFactory;;
+import za.co.sindi.jsonweb.json.impl.DefaultJSONBuilderFactory;
+import za.co.sindi.jsonweb.util.Strings;
 
 /**
  * @author Bienfait Sindi
@@ -53,12 +53,12 @@ public class FlattenedJWSJSONSerialization extends JWSJSONSerialization {
 	 */
 	public FlattenedJWSJSONSerialization(JWSPayload jwsPayload, JSONBuilderFactory jsonBuilderFactory) {
 		super(jwsPayload);
-		PreConditions.checkArgument(jsonBuilderFactory != null, "No JSONBuilderFactory was provided.");
+		Preconditions.checkArgument(jsonBuilderFactory != null, "No JSONBuilderFactory was provided.");
 		this.jsonBuilderFactory = jsonBuilderFactory;
 	}
 	
 	public void signWith(final JWSJOSEHeader protectedJwsHeader, final JWSJOSEHeader unprotectedJwsHeader, final PrivateJWK privateJwk) throws JWSException {
-		PreConditions.checkArgument(privateJwk != null, "No Private JWK was specified.");
+		Preconditions.checkArgument(privateJwk != null, "No Private JWK was specified.");
 		
 		try {
 			signWith(protectedJwsHeader, unprotectedJwsHeader, privateJwk.toJCAPrivateKey());
@@ -69,8 +69,8 @@ public class FlattenedJWSJSONSerialization extends JWSJSONSerialization {
 	}
 
 	public void signWith(final JWSJOSEHeader protectedJwsHeader, final JWSJOSEHeader unprotectedJwsHeader, final Key key) {
-		PreConditions.checkArgument(protectedJwsHeader != null || unprotectedJwsHeader != null, "A JWS Protected or Unprotected Header is required.");
-		PreConditions.checkArgument(key != null, "No cryptographic key was specified.");
+		Preconditions.checkArgument(protectedJwsHeader != null || unprotectedJwsHeader != null, "A JWS Protected or Unprotected Header is required.");
+		Preconditions.checkArgument(key != null, "No cryptographic key was specified.");
 		
 		this.protectedJwsHeader = protectedJwsHeader;
 		this.unprotectedJwsHeader = unprotectedJwsHeader;

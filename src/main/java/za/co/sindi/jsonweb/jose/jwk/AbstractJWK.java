@@ -9,8 +9,9 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-import za.co.sindi.common.utils.PreConditions;
+import za.co.sindi.commons.utils.Preconditions;
 import za.co.sindi.jsonweb.AbstractJWObject;
+import za.co.sindi.jsonweb.jose.JOSEConstants;
 import za.co.sindi.jsonweb.jose.jwa.Algorithm;
 import za.co.sindi.jsonweb.json.JSONArrayBuilder;
 import za.co.sindi.jsonweb.json.JSONBuilderFactory;
@@ -42,66 +43,9 @@ public abstract class AbstractJWK extends AbstractJWObject implements JWK {
 	 */
 	protected AbstractJWK(KeyType keyType) {
 		super();
-		PreConditions.checkArgument(keyType != null, "No " + JWKConstants.JWK_KEY_TYPE + " was specified.");
+		Preconditions.checkArgument(keyType != null, "No " + JWKConstants.JWK_KEY_TYPE + " was specified.");
 		this.keyType = keyType;
 	}
-
-//	/* (non-Javadoc)
-//	 * @see za.co.sindi.jsonweb.JWObject#read(za.co.sindi.jsonweb.json.JSONObject)
-//	 */
-//	public void read(JSONObject jsonObject) throws Exception {
-//		// TODO Auto-generated method stub
-//		PreConditions.checkArgument(jsonObject != null, "No JSON object was provided.");
-//		PreConditions.checkState(!jsonObject.isNull(Constants.JWK_KEY_TYPE), "No JWK parameter '" + Constants.JWK_KEY_TYPE + "' found.");
-//		
-////		setKeyType(KeyType.of(jsonObject.getString(Constants.JWK_KEY_TYPE)));
-//		keyType = KeyType.of(jsonObject.getString(Constants.JWK_KEY_TYPE));
-//		
-//		if (!jsonObject.isNull(Constants.JWK_PUBLIC_KEY_USE)) {
-//			setPublicKeyUse(PublicKeyUse.of(jsonObject.getString(Constants.JWK_PUBLIC_KEY_USE)));
-//		}
-//		
-//		if (!jsonObject.isNull(Constants.JWK_KEY_OPERATIONS)) {
-//			JSONArray jsonArray = jsonObject.getJSONArray(Constants.JWK_KEY_OPERATIONS);
-//			if (!jsonArray.isEmpty()) {
-//				for (int i = 0; i < jsonArray.size(); i++) {
-//					addKeyOperation(KeyOperation.of(jsonArray.getString(i)));
-//				}
-//			}
-//		}
-//		
-//		if (!jsonObject.isNull(Constants.JWK_ALGORITHM)) {
-//			setAlgorithm(Algorithms.getAlgorithm(jsonObject.getString(Constants.JWK_ALGORITHM)));
-//		}
-//		
-//		if (!jsonObject.isNull(Constants.JWK_KEY_ID)) {
-//			setKeyId(jsonObject.getString(Constants.JWK_KEY_ID));
-//		}
-//		
-//		if (!jsonObject.isNull(Constants.JWK_X509_URL)) {
-//			setX590URI(URI.create(jsonObject.getString(Constants.JWK_X509_URL)));
-//		}
-//		
-//		if (!jsonObject.isNull(Constants.JWK_X509_CERTIFICATE_CHAIN)) {
-//			JSONArray jsonArray = jsonObject.getJSONArray(Constants.JWK_X509_CERTIFICATE_CHAIN);
-//			if (!jsonArray.isEmpty()) {
-//				CertificateFactory certificateFactory = CertificateFactory.getInstance("X.509");
-//				for (int i = 0; i < jsonArray.size(); i++) {
-//					addX509Certificate((X509Certificate) certificateFactory.generateCertificate(new ByteArrayInputStream(new Base64URLBytes(jsonArray.getString(i)).getActualValue())));
-//				}
-//			}
-//		}
-//		
-//		if (!jsonObject.isNull(Constants.JWK_X509_CERTIIFICATE_SHA1_THUMBPRINT)) {
-//			setX509CertificateSHA1Thumbprint(jsonObject.getString(Constants.JWK_X509_CERTIIFICATE_SHA1_THUMBPRINT));
-//		}
-//		
-//		if (!jsonObject.isNull(Constants.JWK_X509_CERTIFICATE_SHA256_THUMBPRINT)) {
-//			setX509CertificateSHA1Thumbprint(jsonObject.getString(Constants.JWK_X509_CERTIFICATE_SHA256_THUMBPRINT));
-//		}
-//		
-////		readFully(jsonObject);
-//	}
 
 	/* (non-Javadoc)
 	 * @see za.co.sindi.jsonweb.JWObject#toJSONObject()
@@ -130,17 +74,17 @@ public abstract class AbstractJWK extends AbstractJWObject implements JWK {
 		
 		Algorithm algorithm = getAlgorithm();
 		if (algorithm != null) {
-			jsonObjectBuilder.add(JWKConstants.JWK_ALGORITHM, algorithm.getJwaAlgorithmName());
+			jsonObjectBuilder.add(JOSEConstants.JOSE_HEADER_ALGORITHM, algorithm.getJwaAlgorithmName());
 		}
 		
 		String keyId = getKeyId();
 		if (keyId != null) {
-			jsonObjectBuilder.add(JWKConstants.JWK_KEY_ID, keyId);
+			jsonObjectBuilder.add(JOSEConstants.JOSE_HEADER_KEY_ID, keyId);
 		}
 		
 		URI x509URI = getX509URI();
 		if (x509URI != null) {
-			jsonObjectBuilder.add(JWKConstants.JWK_X509_URL, x509URI.toString());
+			jsonObjectBuilder.add(JOSEConstants.JOSE_HEADER_X509_URL, x509URI.toString());
 		}
 		
 		X509Certificate[] x509CertificateChains = getX509CertificateChains();
@@ -150,17 +94,17 @@ public abstract class AbstractJWK extends AbstractJWObject implements JWK {
 				jsonArrayBuilder.add(X509CertificateUtils.base64Encode(x509CertificateChain));
 			}
 			
-			jsonObjectBuilder.add(JWKConstants.JWK_X509_CERTIFICATE_CHAIN, jsonArrayBuilder);
+			jsonObjectBuilder.add(JOSEConstants.JOSE_HEADER_X509_CERTIFICATE_CHAIN, jsonArrayBuilder);
 		}
 		
 		String x509SHA1Thumbprint = getX509CertificateSHA1Thumbprint();
 		if (x509SHA1Thumbprint != null) {
-			jsonObjectBuilder.add(JWKConstants.JWK_X509_CERTIIFICATE_SHA1_THUMBPRINT, x509SHA1Thumbprint);
+			jsonObjectBuilder.add(JOSEConstants.JOSE_HEADER_X509_CERTIIFICATE_SHA1_THUMBPRINT, x509SHA1Thumbprint);
 		}
 		
 		String x509SHA256Thumbprint = getX509CertificateSHA256Thumbprint();
 		if (x509SHA256Thumbprint != null) {
-			jsonObjectBuilder.add(JWKConstants.JWK_X509_CERTIFICATE_SHA256_THUMBPRINT, x509SHA256Thumbprint);
+			jsonObjectBuilder.add(JOSEConstants.JOSE_HEADER_X509_CERTIFICATE_SHA256_THUMBPRINT, x509SHA256Thumbprint);
 		}
 		
 		populateJSONObject(jsonObjectBuilder);
@@ -173,7 +117,6 @@ public abstract class AbstractJWK extends AbstractJWObject implements JWK {
 	 */
 	public KeyType getKeyType() {
 		// TODO Auto-generated method stub
-//		return (KeyType) getParameter(Constants.JWK_KEY_TYPE);\
 		return keyType;
 	}
 
@@ -182,7 +125,6 @@ public abstract class AbstractJWK extends AbstractJWObject implements JWK {
 	 */
 	public PublicKeyUse getPublicKeyUse() {
 		// TODO Auto-generated method stub
-//		return (PublicKeyUse) getParameter(Constants.JWK_PUBLIC_KEY_USE);
 		return publicKeyUse;
 	}
 
@@ -191,7 +133,6 @@ public abstract class AbstractJWK extends AbstractJWObject implements JWK {
 	 */
 	public void setPublicKeyUse(PublicKeyUse publicKeyUse) {
 		// TODO Auto-generated method stub
-//		setParameter(Constants.JWK_PUBLIC_KEY_USE, publicKeyUse);
 		this.publicKeyUse = publicKeyUse;
 	}
 
@@ -201,17 +142,12 @@ public abstract class AbstractJWK extends AbstractJWObject implements JWK {
 	public void addKeyOperation(KeyOperation keyOperation) {
 		// TODO Auto-generated method stub
 		if (keyOperation != null) {
-//			@SuppressWarnings("unchecked")
-//			List<KeyOperation> keyOperations = (List<KeyOperation>) getParameter(Constants.JWK_KEY_OPERATIONS);
 			if (keyOperations == null) {
 				keyOperations = new ArrayList<KeyOperation>();
 			}
 			
 			keyOperations.add(keyOperation);
-//			setParameter(Constants.JWK_KEY_OPERATIONS, keyOperations);
-		} /*else {
-			setParameter(Constants.JWK_KEY_OPERATIONS, null);
-		}*/
+		}
 	}
 
 	/* (non-Javadoc)
@@ -219,8 +155,6 @@ public abstract class AbstractJWK extends AbstractJWObject implements JWK {
 	 */
 	public KeyOperation[] getKeyOperations() {
 		// TODO Auto-generated method stub
-//		@SuppressWarnings("unchecked")
-//		List<KeyOperation> keyOperations = (List<KeyOperation>) getParameter(Constants.JWK_KEY_OPERATIONS);
 		if (keyOperations == null) {
 			return null;
 		}
@@ -233,13 +167,6 @@ public abstract class AbstractJWK extends AbstractJWObject implements JWK {
 	 */
 	public void setKeyOperations(KeyOperation[] keyOperations) {
 		// TODO Auto-generated method stub
-//		if (keyOperations != null) {
-//			List<KeyOperation> operations = new ArrayList<KeyOperation>();
-//			operations.addAll(Arrays.asList(keyOperations));
-//			setParameter(Constants.JWK_KEY_OPERATIONS, operations);
-//		} else {
-//			setParameter(Constants.JWK_KEY_OPERATIONS, null);
-//		}
 		if (keyOperations != null) {
 			if (this.keyOperations == null) {
 				this.keyOperations = new ArrayList<KeyOperation>();
@@ -254,7 +181,6 @@ public abstract class AbstractJWK extends AbstractJWObject implements JWK {
 	 */
 	public Algorithm getAlgorithm() {
 		// TODO Auto-generated method stub
-//		return (Algorithm) getParameter(Constants.JWK_ALGORITHM);
 		return algorithm;
 	}
 
@@ -263,7 +189,6 @@ public abstract class AbstractJWK extends AbstractJWObject implements JWK {
 	 */
 	public void setAlgorithm(Algorithm algorithm) {
 		// TODO Auto-generated method stub
-//		setParameter(Constants.JWK_ALGORITHM, algorithm);
 		this.algorithm = algorithm;
 	}
 
@@ -272,7 +197,6 @@ public abstract class AbstractJWK extends AbstractJWObject implements JWK {
 	 */
 	public String getKeyId() {
 		// TODO Auto-generated method stub
-//		return (String) getParameter(Constants.JWK_KEY_ID);
 		return keyId;
 	}
 
@@ -281,7 +205,6 @@ public abstract class AbstractJWK extends AbstractJWObject implements JWK {
 	 */
 	public void setKeyId(String keyId) {
 		// TODO Auto-generated method stub
-//		setParameter(Constants.JWK_KEY_ID, keyId);
 		this.keyId = keyId;
 	}
 
@@ -290,7 +213,6 @@ public abstract class AbstractJWK extends AbstractJWObject implements JWK {
 	 */
 	public URI getX509URI() {
 		// TODO Auto-generated method stub
-//		return (URI) getParameter(Constants.JWK_X509_URL);
 		return x509URI;
 	}
 
@@ -300,10 +222,10 @@ public abstract class AbstractJWK extends AbstractJWObject implements JWK {
 	public void setX590URI(URI x509URI) {
 		// TODO Auto-generated method stub
 		if (x509URI != null) {
-			PreConditions.checkSate(URLUtils.exists(x509URI), "X.509 URI " + x509URI.toString() + " does not exist.");
-			PreConditions.checkState("https".equalsIgnoreCase(x509URI.getScheme()), "X.509 URI " + x509URI.toString() + " is not a secured HTTP protocol https.");
+			Preconditions.checkSate(URLUtils.exists(x509URI), "X.509 URI " + x509URI.toString() + " does not exist.");
+			Preconditions.checkState("https".equalsIgnoreCase(x509URI.getScheme()), "X.509 URI " + x509URI.toString() + " is not a secured HTTP protocol https.");
 		}
-//		setParameter(Constants.JWK_X509_URL, uri);
+//		setParameter(JOSEConstants.JWK_X509_URL, uri);
 		this.x509URI = x509URI;
 	}
 
@@ -313,16 +235,12 @@ public abstract class AbstractJWK extends AbstractJWObject implements JWK {
 	public void addX509Certificate(X509Certificate x509Certificate) {
 		// TODO Auto-generated method stub
 		if (x509Certificate != null) {
-//			@SuppressWarnings("unchecked")
-//			List<X509Certificate> x509CertificateChains = (List<X509Certificate>) getParameter(Constants.JWK_X509_CERTIFICATE_CHAIN);
 			if (x509CertificateChains == null) {
 				x509CertificateChains = new ArrayList<X509Certificate>();
 			}
 			
 			x509CertificateChains.add(x509Certificate);
-		} /*else {
-			setParameter(Constants.JWK_X509_CERTIFICATE_CHAIN, null);
-		}*/
+		}
 	}
 
 	/* (non-Javadoc)
@@ -330,8 +248,6 @@ public abstract class AbstractJWK extends AbstractJWObject implements JWK {
 	 */
 	public X509Certificate[] getX509CertificateChains() {
 		// TODO Auto-generated method stub
-//		@SuppressWarnings("unchecked")
-//		List<X509Certificate> x509CertificateChains = (List<X509Certificate>) getParameter(Constants.JWK_X509_CERTIFICATE_CHAIN);
 		if (x509CertificateChains != null) {
 			return x509CertificateChains.toArray(new X509Certificate[x509CertificateChains.size()]);
 		}
@@ -349,10 +265,7 @@ public abstract class AbstractJWK extends AbstractJWObject implements JWK {
 				this.x509CertificateChains = new ArrayList<X509Certificate>();
 			}
 			this.x509CertificateChains.addAll(Arrays.asList(x509CertificateChains));
-//			setParameter(Constants.JWK_X509_CERTIFICATE_CHAIN, this.x509CertificateChains);
-		} /*else {
-			setParameter(Constants.JWK_X509_CERTIFICATE_CHAIN, null);
-		}*/
+		} 
 	}
 
 	/* (non-Javadoc)
@@ -360,7 +273,6 @@ public abstract class AbstractJWK extends AbstractJWObject implements JWK {
 	 */
 	public String getX509CertificateSHA1Thumbprint() {
 		// TODO Auto-generated method stub
-//		return (String) getParameter(Constants.JWK_X509_CERTIIFICATE_SHA1_THUMBPRINT);
 		return x509CertificateSHA1Thumbprint;
 	}
 
@@ -369,7 +281,6 @@ public abstract class AbstractJWK extends AbstractJWObject implements JWK {
 	 */
 	public void setX509CertificateSHA1Thumbprint(String x509CertificateSHA1Thumbprint) {
 		// TODO Auto-generated method stub
-//		setParameter(Constants.JWK_X509_CERTIIFICATE_SHA1_THUMBPRINT, x509CertificateSHA1Thumbprint);
 		this.x509CertificateSHA1Thumbprint = x509CertificateSHA1Thumbprint;
 	}
 
@@ -378,7 +289,6 @@ public abstract class AbstractJWK extends AbstractJWObject implements JWK {
 	 */
 	public String getX509CertificateSHA256Thumbprint() {
 		// TODO Auto-generated method stub
-//		return (String) getParameter(Constants.JWK_X509_CERTIFICATE_SHA256_THUMBPRINT);
 		return x509CertificateSHA256Thumbprint;
 	}
 
@@ -387,10 +297,8 @@ public abstract class AbstractJWK extends AbstractJWObject implements JWK {
 	 */
 	public void setX509CertificateSHA256Thumbprint(String x509CertificateSHA256Thumbprint) {
 		// TODO Auto-generated method stub
-//		setParameter(Constants.JWK_X509_CERTIIFICATE_SHA1_THUMBPRINT, x509CertificateSHA256Thumbprint);
 		this.x509CertificateSHA256Thumbprint = x509CertificateSHA256Thumbprint;
 	}
 	
-//	protected abstract void readFully(final JSONObject jsonObject) throws Exception;
 	protected abstract void populateJSONObject(final JSONObjectBuilder jsonObjectBuilder);
 }

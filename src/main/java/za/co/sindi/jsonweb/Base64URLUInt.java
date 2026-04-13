@@ -5,9 +5,7 @@ package za.co.sindi.jsonweb;
 
 import java.math.BigInteger;
 
-import za.co.sindi.codec.exception.DecodingException;
-import za.co.sindi.codec.exception.EncodingException;
-import za.co.sindi.common.utils.Strings;
+import za.co.sindi.commons.utils.Strings;
 import za.co.sindi.jsonweb.util.Base64URLUtils;
 
 /**
@@ -22,9 +20,8 @@ public class Base64URLUInt implements Base64URL<BigInteger> {
 	
 	/**
 	 * @param value
-	 * @throws EncodingException 
 	 */
-	public Base64URLUInt(BigInteger value) throws EncodingException {
+	public Base64URLUInt(BigInteger value) {
 		super();
 		this.value = value;
 		if (value != null) {
@@ -34,9 +31,8 @@ public class Base64URLUInt implements Base64URL<BigInteger> {
 
 	/**
 	 * @param jsonValue
-	 * @throws DecodingException 
 	 */
-	public Base64URLUInt(String jsonValue) throws DecodingException {
+	public Base64URLUInt(String jsonValue) {
 		super();
 		this.jsonValue = jsonValue;
 		if (!Strings.isNullOrEmpty(jsonValue)) {
@@ -59,13 +55,4 @@ public class Base64URLUInt implements Base64URL<BigInteger> {
 		// TODO Auto-generated method stub
 		return jsonValue;
 	}
-	
-//	public static void main(String[] args) {
-//		try {
-//			System.out.println(new Base64URLUInt(BigInteger.ONE).getJSONValue());
-//		} catch (EncodingException e) {
-//			// TODO Auto-generated catch block
-//			e.printStackTrace();
-//		}
-//	}
 }

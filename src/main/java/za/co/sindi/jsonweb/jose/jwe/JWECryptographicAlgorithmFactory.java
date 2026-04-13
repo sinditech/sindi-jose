@@ -12,9 +12,4 @@ import za.co.sindi.jsonweb.jose.jwa.CryptographicAlgorithmFactory;
  */
 public interface JWECryptographicAlgorithmFactory extends CryptographicAlgorithmFactory<JWEAlgorithm, JWECryptographicAlgorithm> {
 
-//	public JWEKeyEncryptionCryptographicAlgorithm newKeyEncryptionCryptographicAlgorithm(final String jwaAlgorithmName);
-//	public JWEKeyEncryptionCryptographicAlgorithm newKeyEncryptionCryptographicAlgorithm(final JWEAlgorithm algorithm);
-//	
-//	public JWEKeyWrappingCryptographicAlgorithm newKeyWrappingCryptographicAlgorithm(final String jwaAlgorithmName);
-//	public JWEKeyWrappingCryptographicAlgorithm newKeyWrappingCryptographicAlgorithm(final JWEAlgorithm algorithm);
 }

@@ -10,7 +10,7 @@ import java.security.Provider;
 import javax.crypto.Cipher;
 import javax.crypto.SecretKey;
 
-import za.co.sindi.common.utils.PreConditions;
+import za.co.sindi.commons.utils.Preconditions;
 import za.co.sindi.jsonweb.jose.jwe.AbstractJWECryptographicAlgorithm;
 import za.co.sindi.jsonweb.jose.jwe.JWEAlgorithm;
 import za.co.sindi.jsonweb.jose.jwe.JWEUnwrappingCryptographicAlgorithm;
@@ -62,9 +62,9 @@ public abstract class JWEKeyWrappingCryptographicAlgorithm extends AbstractJWECr
 	 */
 	private void validateKey(Key key) {
 		// TODO Auto-generated method stub
-		PreConditions.checkArgument(key != null, "An encryption key is required.");
-		PreConditions.checkArgument(key instanceof SecretKey, "A Secret key is required.");
-		PreConditions.checkState(key.getEncoded().length * 8 >= minimumKeyBitLength, "A key of size " + minimumKeyBitLength + " bits or larger MUST be used with these algorithms. Please see Section 4.4 of the RFC 7518 - JWA Specification.");
+		Preconditions.checkArgument(key != null, "An encryption key is required.");
+		Preconditions.checkArgument(key instanceof SecretKey, "A Secret key is required.");
+		Preconditions.checkState(key.getEncoded().length * 8 >= minimumKeyBitLength, "A key of size " + minimumKeyBitLength + " bits or larger MUST be used with these algorithms. Please see Section 4.4 of the RFC 7518 - JWA Specification.");
 	}
 
 	/* (non-Javadoc)
@@ -83,7 +83,7 @@ public abstract class JWEKeyWrappingCryptographicAlgorithm extends AbstractJWECr
 	@Override
 	public byte[] wrap(Key key) throws GeneralSecurityException {
 		// TODO Auto-generated method stub
-		PreConditions.checkArgument(key != null, "A wrap key is required.");
+		Preconditions.checkArgument(key != null, "A wrap key is required.");
 		return CIPHER.wrap(key);
 	}
 

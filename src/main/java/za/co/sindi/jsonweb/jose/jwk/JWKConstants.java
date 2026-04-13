@@ -18,12 +18,6 @@ public final class JWKConstants {
 	public static final String JWK_KEY_TYPE = "kty";
 	public static final String JWK_PUBLIC_KEY_USE = "use";
 	public static final String JWK_KEY_OPERATIONS = "key_ops";
-	public static final String JWK_ALGORITHM = "alg";
-	public static final String JWK_KEY_ID = "kid";
-	public static final String JWK_X509_URL = "x5u";
-	public static final String JWK_X509_CERTIFICATE_CHAIN = "x5c";
-	public static final String JWK_X509_CERTIIFICATE_SHA1_THUMBPRINT = "x5t";
-	public static final String JWK_X509_CERTIFICATE_SHA256_THUMBPRINT = "x5t#S256";
 	
 	public static final String CTY_JWK_SUBTYPE = "jwk+json";
 	public static final String CTY_JWK = "application/" + CTY_JWK_SUBTYPE;
@@ -36,7 +30,6 @@ public final class JWKConstants {
 	public static final String EC_PARAM_X_COORDINATE = "x";
 	public static final String EC_PARAM_Y_COORDINATE = "y";
 	public static final String EC_PARAM_ECC_PRIVATE_KEY = "d";
-	
 	
 	public static final String RSA_PARAM_MODULUS = "n";
 	public static final String RSA_PARAM_EXPONENT_PUBLIC = "e";
