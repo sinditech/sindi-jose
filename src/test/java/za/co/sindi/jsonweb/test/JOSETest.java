@@ -8,8 +8,6 @@ import java.security.NoSuchAlgorithmException;
 import javax.crypto.KeyGenerator;
 import javax.crypto.SecretKey;
 
-import za.co.sindi.codec.Strings;
-import za.co.sindi.codec.exception.EncodingException;
 import za.co.sindi.jsonweb.jose.JOSE;
 import za.co.sindi.jsonweb.jose.MediaType;
 import za.co.sindi.jsonweb.jose.jws.JWSAlgorithm;
@@ -21,6 +19,7 @@ import za.co.sindi.jsonweb.jose.jws.impl.GeneralJWSJSONSerialization;
 import za.co.sindi.jsonweb.jose.jws.impl.JWSCompactDeserialization;
 import za.co.sindi.jsonweb.jose.jws.impl.JWSCompactSerialization;
 import za.co.sindi.jsonweb.util.Base64URLUtils;
+import za.co.sindi.jsonweb.util.Strings;
 
 /**
  * @author Bienfait Sindi
@@ -72,9 +71,6 @@ public class JOSETest {
 		} catch (NoSuchAlgorithmException e) {
 			// TODO Auto-generated catch block
 			throw new JWSException(e);
-		} catch (EncodingException e) {
-			// TODO Auto-generated catch block
-			throw new JWSException(e);
 		}
 	}
 	
@@ -100,9 +96,6 @@ public class JOSETest {
 		} catch (NoSuchAlgorithmException e) {
 			// TODO Auto-generated catch block
 			throw new JWSException(e);
-		} catch (EncodingException e) {
-			// TODO Auto-generated catch block
-			throw new JWSException(e);
 		}
 	}
 	
@@ -111,11 +104,6 @@ public class JOSETest {
 	 */
 	public static void main(String[] args) {
 		try {
-//			System.out.println(Strings.asUTF8String(Base64Codec.getBase64UrlSafeCodec().encode(Strings.toASCIIBytes("foob"))));
-//			System.out.println(Strings.asUTF8String(Base64Codec.getBase64UrlSafeCodec().decode(Strings.toASCIIBytes("Zm9vYg=="))));
-//			System.out.println(Strings.asUTF8String(Base64Codec.getBase64UrlSafeCodec().withoutPadding().encode(Strings.toASCIIBytes("foob"))));
-//			System.out.println(Strings.asUTF8String(Base64Codec.getBase64UrlSafeCodec().withoutPadding().decode(Strings.toASCIIBytes("Zm9vYg"))));
-//			System.out.println(Strings.asUTF8String(Base64Codec.getBase64UrlSafeCodec().decode(Strings.toASCIIBytes("Zm9vYmE="))));
 			testJWSCompactNoneSerialization();
 			System.out.println();
 			testJWSCompactSerialization();
@@ -126,21 +114,5 @@ public class JOSETest {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
-//		System.out.println(Strings.asASCIIString(Base64.getUrlEncoder().withoutPadding().encode(Strings.toUTF8Bytes("foobar1234"))));
-//		System.out.println((1/3) + " rem " + (1 % 3));
-//		System.out.println((2/3) + " rem " + (2 % 3));
-//		System.out.println((3/3) + " rem " + (3 % 3));
-//		System.out.println((4/3) + " rem " + (4 % 3));
-//		System.out.println((5/3) + " rem " + (5 % 3));
-//		System.out.println((6/3) + " rem " + (6 % 3));
-//		try {
-//			JWEObjectBuilder jweBuilder = JOSE.createJWEObjectBuilder((JWEAlgorithm)Algorithms.getAlgorithm(JWAConstants.JWE_RSA_OAEP), (EncryptionAlgorithm)Algorithms.getAlgorithm(JWAConstants.JWE_ENC_A256GCM));
-//			JWEJOSEHeader header = jweBuilder.build();
-////			System.out.println(new String(new Base64URLCodec().encode(header.toString().getBytes(StandardCharsets.UTF_8))));
-//			System.out.println(Strings.asUTF8String(Base64URLUtils.base64UrlEncode(Strings.toUTF8Bytes(header.toString()))));
-//		} catch (EncodingException e) {
-//			// TODO Auto-generated catch block
-//			e.printStackTrace();
-//		}
 	}
 }
