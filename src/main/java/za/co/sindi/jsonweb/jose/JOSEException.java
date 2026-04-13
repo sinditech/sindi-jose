@@ -8,7 +8,7 @@ package za.co.sindi.jsonweb.jose;
  * @since 19 June 2017
  *
  */
-public class JOSEException extends Exception {
+public class JOSEException extends RuntimeException {
 
 	/**
 	 * 

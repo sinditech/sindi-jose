@@ -8,9 +8,9 @@ package za.co.sindi.jsonweb.jose;
  * @since 12 May 2016
  *
  */
-public final class Constants {
+public final class JOSEConstants {
 
-	private Constants() {
+	private JOSEConstants() {
 		throw new AssertionError("Private Constructor.");
 	}
 	
@@ -25,4 +25,6 @@ public final class Constants {
 	public static final String JOSE_HEADER_TYPE = "typ";
 	public static final String JOSE_HEADER_CONTENT_TYPE = "cty";
 	public static final String JOSE_HEADER_CRITICAL = "crit";
+	
+	public static final char JOSE_COMPACT_CONCATENATION_SEPARATOR = '.';
 }

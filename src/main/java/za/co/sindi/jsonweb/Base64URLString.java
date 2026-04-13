@@ -5,8 +5,6 @@ package za.co.sindi.jsonweb;
 
 import java.nio.charset.Charset;
 
-import za.co.sindi.codec.exception.DecodingException;
-import za.co.sindi.codec.exception.EncodingException;
 import za.co.sindi.jsonweb.util.Base64URLUtils;
 
 /**
@@ -23,10 +21,8 @@ public class Base64URLString implements Base64URL<String> {
 	 * @param value
 	 * @param charset
 	 * @param encode
-	 * @throws EncodingException 
-	 * @throws DecodingException 
 	 */
-	public Base64URLString(String value, Charset charset, boolean encode) throws EncodingException, DecodingException {
+	public Base64URLString(String value, Charset charset, boolean encode) {
 		super();
 		if (encode) {
 			this.value = value;

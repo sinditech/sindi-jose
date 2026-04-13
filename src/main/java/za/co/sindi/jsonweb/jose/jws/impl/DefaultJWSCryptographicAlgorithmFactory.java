@@ -10,7 +10,7 @@ import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-import za.co.sindi.common.utils.PreConditions;
+import za.co.sindi.commons.utils.Preconditions;
 import za.co.sindi.jsonweb.jose.jwa.Algorithms;
 import za.co.sindi.jsonweb.jose.jws.JWSAlgorithm;
 import za.co.sindi.jsonweb.jose.jws.JWSCryptographicAlgorithm;
@@ -68,8 +68,8 @@ public class DefaultJWSCryptographicAlgorithmFactory implements JWSCryptographic
 	@Override
 	public JWSCryptographicAlgorithm newCryptographicAlgorithm(JWSAlgorithm algorithm) {
 		// TODO Auto-generated method stub
-		PreConditions.checkArgument(algorithm != null, "A JWS Algorithm type is required.");
-		PreConditions.checkArgument(JWS_SIGNATURES.containsKey(algorithm), "No JWS Signature algorithm has been registered for JWS Algorithm '" + algorithm.getJwaAlgorithmName() + "'.");
+		Preconditions.checkArgument(algorithm != null, "A JWS Algorithm type is required.");
+		Preconditions.checkArgument(JWS_SIGNATURES.containsKey(algorithm), "No JWS Signature algorithm has been registered for JWS Algorithm '" + algorithm.getJwaAlgorithmName() + "'.");
 		return JWS_SIGNATURES.get(algorithm);
 	}
 }

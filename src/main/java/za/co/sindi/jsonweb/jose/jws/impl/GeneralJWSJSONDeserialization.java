@@ -7,7 +7,7 @@ import java.security.Key;
 import java.util.ArrayList;
 import java.util.Collection;
 
-import za.co.sindi.common.utils.PreConditions;
+import za.co.sindi.commons.utils.Preconditions;
 import za.co.sindi.jsonweb.jose.jws.JWSException;
 import za.co.sindi.jsonweb.jose.jws.JWSJOSEHeader;
 import za.co.sindi.jsonweb.jose.jws.JWSJSONDeserialization;
@@ -50,8 +50,8 @@ public class GeneralJWSJSONDeserialization extends JWSJSONDeserialization {
 	@Override
 	public JWSSignatureResult[] deserialize(JSONObject signedJwsDocument, Key... securityKeys) throws JWSException {
 		// TODO Auto-generated method stub
-		PreConditions.checkArgument(signedJwsDocument != null, "A Signed JWS JSON Document is required.");
-		PreConditions.checkArgument(securityKeys != null && securityKeys.length > 0, "No signature key(s) were provided.");
+		Preconditions.checkArgument(signedJwsDocument != null, "A Signed JWS JSON Document is required.");
+		Preconditions.checkArgument(securityKeys != null && securityKeys.length > 0, "No signature key(s) were provided.");
 		
 		try {
 			if (!signedJwsDocument.containsKey("signatures")) {

@@ -7,7 +7,7 @@ import java.math.BigDecimal;
 import java.math.BigInteger;
 
 import net.sf.json.JSONNull;
-import za.co.sindi.common.utils.Strings;
+import za.co.sindi.commons.utils.Strings;
 import za.co.sindi.jsonweb.json.JSONArray;
 import za.co.sindi.jsonweb.json.JSONArrayBuilder;
 import za.co.sindi.jsonweb.json.JSONObject;

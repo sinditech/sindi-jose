@@ -8,7 +8,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.logging.Logger;
 
-import za.co.sindi.common.utils.PreConditions;
+import za.co.sindi.commons.utils.Preconditions;
 import za.co.sindi.jsonweb.jose.jwa.Algorithms;
 import za.co.sindi.jsonweb.jose.jwe.JWEAlgorithm;
 import za.co.sindi.jsonweb.jose.jwe.JWECryptographicAlgorithm;
@@ -44,44 +44,8 @@ public class DefaultJWECryptographicAlgorithmFactory implements JWECryptographic
 	@Override
 	public JWECryptographicAlgorithm newCryptographicAlgorithm(JWEAlgorithm algorithm) {
 		// TODO Auto-generated method stub
-		PreConditions.checkArgument(algorithm != null, "A JWE Algorithm type is required.");
-		PreConditions.checkArgument(JWE_ALGORITHMS.containsKey(algorithm), "No JWE Encryption algorithm has been registered for JWE Algorithm '" + algorithm.getJwaAlgorithmName() + "'.");
+		Preconditions.checkArgument(algorithm != null, "A JWE Algorithm type is required.");
+		Preconditions.checkArgument(JWE_ALGORITHMS.containsKey(algorithm), "No JWE Encryption algorithm has been registered for JWE Algorithm '" + algorithm.getJwaAlgorithmName() + "'.");
 		return JWE_ALGORITHMS.get(algorithm);
 	}
-
-//	/* (non-Javadoc)
-//	 * @see za.co.sindi.jsonweb.jose.jwe.JWECryptographicAlgorithmFactory#newKeyEncryptionCryptographicAlgorithm(java.lang.String)
-//	 */
-//	@Override
-//	public JWEKeyEncryptionCryptographicAlgorithm newKeyEncryptionCryptographicAlgorithm(String jwaAlgorithmName) {
-//		// TODO Auto-generated method stub
-//		return (JWEKeyEncryptionCryptographicAlgorithm) newCryptographicAlgorithm(jwaAlgorithmName);
-//	}
-//
-//	/* (non-Javadoc)
-//	 * @see za.co.sindi.jsonweb.jose.jwe.JWECryptographicAlgorithmFactory#newKeyEncryptionCryptographicAlgorithm(za.co.sindi.jsonweb.jose.jwe.JWEAlgorithm)
-//	 */
-//	@Override
-//	public JWEKeyEncryptionCryptographicAlgorithm newKeyEncryptionCryptographicAlgorithm(JWEAlgorithm algorithm) {
-//		// TODO Auto-generated method stub
-//		return (JWEKeyEncryptionCryptographicAlgorithm) newCryptographicAlgorithm(algorithm);
-//	}
-//
-//	/* (non-Javadoc)
-//	 * @see za.co.sindi.jsonweb.jose.jwe.JWECryptographicAlgorithmFactory#newKeyWrappingCryptographicAlgorithm(java.lang.String)
-//	 */
-//	@Override
-//	public JWEKeyWrappingCryptographicAlgorithm newKeyWrappingCryptographicAlgorithm(String jwaAlgorithmName) {
-//		// TODO Auto-generated method stub
-//		return (JWEKeyWrappingCryptographicAlgorithm) newCryptographicAlgorithm(jwaAlgorithmName);
-//	}
-//
-//	/* (non-Javadoc)
-//	 * @see za.co.sindi.jsonweb.jose.jwe.JWECryptographicAlgorithmFactory#newKeyWrappingCryptographicAlgorithm(za.co.sindi.jsonweb.jose.jwe.JWEAlgorithm)
-//	 */
-//	@Override
-//	public JWEKeyWrappingCryptographicAlgorithm newKeyWrappingCryptographicAlgorithm(JWEAlgorithm algorithm) {
-//		// TODO Auto-generated method stub
-//		return (JWEKeyWrappingCryptographicAlgorithm) newCryptographicAlgorithm(algorithm);
-//	}
 }

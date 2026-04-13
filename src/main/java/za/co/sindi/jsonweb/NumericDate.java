@@ -5,13 +5,16 @@ package za.co.sindi.jsonweb;
 
 import java.util.Date;
 
-import za.co.sindi.common.utils.PreConditions;
+import za.co.sindi.commons.utils.Preconditions;
 
 /**
+ * It's deprecated now. Use {@link NumericInstant} instead.
+ * 
  * @author Bienfait Sindi
  * @since 31 March 2016
  *
  */
+@Deprecated
 public class NumericDate implements Value<Date, Long> {
 
 	private Date date;
@@ -21,7 +24,7 @@ public class NumericDate implements Value<Date, Long> {
 	 */
 	public NumericDate(Date date) {
 		super();
-		PreConditions.checkArgument(date != null, "A date is required, in UTC.");
+		Preconditions.checkArgument(date != null, "A date is required, in UTC.");
 		this.date = date;
 	}
 	

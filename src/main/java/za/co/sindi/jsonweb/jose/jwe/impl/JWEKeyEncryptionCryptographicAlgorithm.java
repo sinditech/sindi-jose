@@ -11,7 +11,7 @@ import java.security.interfaces.RSAPublicKey;
 
 import javax.crypto.Cipher;
 
-import za.co.sindi.common.utils.PreConditions;
+import za.co.sindi.commons.utils.Preconditions;
 import za.co.sindi.jsonweb.jose.jwe.AbstractJWECryptographicAlgorithm;
 import za.co.sindi.jsonweb.jose.jwe.JWEAlgorithm;
 import za.co.sindi.jsonweb.jose.jwe.JWEDecryptionCryptographicAlgorithm;
@@ -62,8 +62,8 @@ public abstract class JWEKeyEncryptionCryptographicAlgorithm extends AbstractJWE
 	protected void validateEncryptionKey(Key key) {
 		// TODO Auto-generated method stub
 //		super.validateEncryptionKey(key);
-		PreConditions.checkArgument(key != null, "An encryption key is required.");
-		PreConditions.checkArgument(key instanceof RSAPrivateKey, "A RSA Private Key Signature key is required.");
+		Preconditions.checkArgument(key != null, "An encryption key is required.");
+		Preconditions.checkArgument(key instanceof RSAPrivateKey, "A RSA Private Key Signature key is required.");
 		validateKeyLength(key);
 	}
 
@@ -73,9 +73,8 @@ public abstract class JWEKeyEncryptionCryptographicAlgorithm extends AbstractJWE
 //	@Override
 	protected void validateDecryptionKey(Key key) {
 		// TODO Auto-generated method stub
-//		super.validateDecryptionKey(key);
-		PreConditions.checkArgument(key != null, "An encryption key is required.");
-		PreConditions.checkArgument(key instanceof RSAPublicKey, "A RSA Public Key Signature key is required.");
+		Preconditions.checkArgument(key != null, "An encryption key is required.");
+		Preconditions.checkArgument(key instanceof RSAPublicKey, "A RSA Public Key Signature key is required.");
 		validateKeyLength(key);
 	}
 
@@ -84,7 +83,7 @@ public abstract class JWEKeyEncryptionCryptographicAlgorithm extends AbstractJWE
 	 */
 	protected void validateKeyLength(Key key) {
 		// TODO Auto-generated method stub
-		PreConditions.checkState(key.getEncoded().length * 8 >= MINIMUM_KEY_BIT_LENGTH, "A key of size " + MINIMUM_KEY_BIT_LENGTH + " bits or larger MUST be used with these algorithms. Please see Section 4.2 and section 4.3 of the RFC 7518 - JWA Specification.");
+		Preconditions.checkState(key.getEncoded().length * 8 >= MINIMUM_KEY_BIT_LENGTH, "A key of size " + MINIMUM_KEY_BIT_LENGTH + " bits or larger MUST be used with these algorithms. Please see Section 4.2 and section 4.3 of the RFC 7518 - JWA Specification.");
 	}
 
 	/* (non-Javadoc)

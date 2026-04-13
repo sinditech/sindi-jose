@@ -3,7 +3,7 @@
  */
 package za.co.sindi.jsonweb.jose.jwa;
 
-import za.co.sindi.common.utils.PreConditions;
+import za.co.sindi.commons.utils.Preconditions;
 
 /**
  * @author Bienfait Sindi
@@ -19,7 +19,7 @@ public abstract class AbstractCryptographicAlgorithm<JWA extends Algorithm> impl
 	 */
 	protected AbstractCryptographicAlgorithm(JWA algorithm) {
 		super();
-		PreConditions.checkArgument(algorithm != null, "No JWA algorithm type was specified.");
+		Preconditions.checkArgument(algorithm != null, "No JWA algorithm type was specified.");
 		this.algorithm = algorithm;
 	}
 

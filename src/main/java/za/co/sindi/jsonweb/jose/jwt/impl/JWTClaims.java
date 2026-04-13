@@ -3,9 +3,9 @@
  */
 package za.co.sindi.jsonweb.jose.jwt.impl;
 
-import za.co.sindi.common.utils.Strings;
+import za.co.sindi.commons.utils.Strings;
 import za.co.sindi.jsonweb.AbstractJWObject;
-import za.co.sindi.jsonweb.NumericDate;
+import za.co.sindi.jsonweb.NumericInstant;
 import za.co.sindi.jsonweb.StringOrURI;
 import za.co.sindi.jsonweb.jose.jwt.JWTConstants;
 import za.co.sindi.jsonweb.json.JSONBuilderFactory;
@@ -22,43 +22,10 @@ public class JWTClaims extends AbstractJWObject implements za.co.sindi.jsonweb.j
 
 	private StringOrURI issuer;
 	private StringOrURI subject;
-	private NumericDate expirationTime;
-	private NumericDate notBefore;
-	private NumericDate issuedAt;
+	private NumericInstant expirationTime;
+	private NumericInstant notBefore;
+	private NumericInstant issuedAt;
 	private String jwtID;
-	
-//	/* (non-Javadoc)
-//	 * @see za.co.sindi.jsonweb.JWObject#read(za.co.sindi.jsonweb.json.JSONObject)
-//	 */
-//	@Override
-//	public void read(JSONObject jsonObject) throws Exception {
-//		// TODO Auto-generated method stub
-//		PreConditions.checkArgument(jsonObject != null, "No JSON object was provided.");
-//		
-//		if (!jsonObject.isNull(Constants.JWT_CLAIM_ISSUER)) {
-//			setIssuer(new StringOrURI(jsonObject.getString(Constants.JWT_CLAIM_ISSUER)));
-//		}
-//		
-//		if (!jsonObject.isNull(Constants.JWT_CLAIM_SUBJECT)) {
-//			setSubject(new StringOrURI(jsonObject.getString(Constants.JWT_CLAIM_SUBJECT)));
-//		}
-//		
-//		if (!jsonObject.isNull(Constants.JWT_CLAIM_EXPIRATION_TIME)) {
-//			setExpirationTime(new NumericDate(jsonObject.getLong(Constants.JWT_CLAIM_EXPIRATION_TIME)));
-//		}
-//		
-//		if (!jsonObject.isNull(Constants.JWT_CLAIM_NOT_BEFORE)) {
-//			setNotBefore(new NumericDate(jsonObject.getLong(Constants.JWT_CLAIM_NOT_BEFORE)));
-//		}
-//		
-//		if (!jsonObject.isNull(Constants.JWT_CLAIM_ISSUED_AT)) {
-//			setNotBefore(new NumericDate(jsonObject.getLong(Constants.JWT_CLAIM_ISSUED_AT)));
-//		}
-//		
-//		if (!jsonObject.isNull(Constants.JWT_CLAIM_JWT_ID)) {
-//			setJwtID(jsonObject.getString(Constants.JWT_CLAIM_JWT_ID));
-//		}
-//	}
 
 	/* (non-Javadoc)
 	 * @see za.co.sindi.jsonweb.JWObject#toJSONObject()
@@ -141,7 +108,7 @@ public class JWTClaims extends AbstractJWObject implements za.co.sindi.jsonweb.j
 	 * @see za.co.sindi.jsonweb.jose.jwt.JWTClaims#getExpirationTime()
 	 */
 	@Override
-	public NumericDate getExpirationTime() {
+	public NumericInstant getExpirationTime() {
 		// TODO Auto-generated method stub
 		return expirationTime;
 	}
@@ -150,7 +117,7 @@ public class JWTClaims extends AbstractJWObject implements za.co.sindi.jsonweb.j
 	 * @see za.co.sindi.jsonweb.jose.jwt.JWTClaims#setExpirationTime(za.co.sindi.jsonweb.NumericDate)
 	 */
 //	@Override
-	public void setExpirationTime(NumericDate expirationTime) {
+	public void setExpirationTime(NumericInstant expirationTime) {
 		// TODO Auto-generated method stub
 		this.expirationTime = expirationTime;
 	}
@@ -159,7 +126,7 @@ public class JWTClaims extends AbstractJWObject implements za.co.sindi.jsonweb.j
 	 * @see za.co.sindi.jsonweb.jose.jwt.JWTClaims#getNotBefore()
 	 */
 	@Override
-	public NumericDate getNotBefore() {
+	public NumericInstant getNotBefore() {
 		// TODO Auto-generated method stub
 		return notBefore;
 	}
@@ -168,7 +135,7 @@ public class JWTClaims extends AbstractJWObject implements za.co.sindi.jsonweb.j
 	 * @see za.co.sindi.jsonweb.jose.jwt.JWTClaims#setNotBefore(za.co.sindi.jsonweb.NumericDate)
 	 */
 //	@Override
-	public void setNotBefore(NumericDate notBefore) {
+	public void setNotBefore(NumericInstant notBefore) {
 		// TODO Auto-generated method stub
 		this.notBefore = notBefore;
 	}
@@ -177,7 +144,7 @@ public class JWTClaims extends AbstractJWObject implements za.co.sindi.jsonweb.j
 	 * @see za.co.sindi.jsonweb.jose.jwt.JWTClaims#getIssuedAt()
 	 */
 	@Override
-	public NumericDate getIssuedAt() {
+	public NumericInstant getIssuedAt() {
 		// TODO Auto-generated method stub
 		return issuedAt;
 	}
@@ -186,7 +153,7 @@ public class JWTClaims extends AbstractJWObject implements za.co.sindi.jsonweb.j
 	 * @see za.co.sindi.jsonweb.jose.jwt.JWTClaims#setIssuedAt(za.co.sindi.jsonweb.NumericDate)
 	 */
 //	@Override
-	public void setIssuedAt(NumericDate issuedAt) {
+	public void setIssuedAt(NumericInstant issuedAt) {
 		// TODO Auto-generated method stub
 		this.issuedAt = issuedAt;
 	}

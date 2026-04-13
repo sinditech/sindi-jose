@@ -11,7 +11,7 @@ import java.security.Security;
 import java.security.interfaces.RSAPrivateKey;
 import java.security.interfaces.RSAPublicKey;
 
-import za.co.sindi.common.utils.PreConditions;
+import za.co.sindi.commons.utils.Preconditions;
 import za.co.sindi.jsonweb.jose.jws.JWSAlgorithm;
 import za.co.sindi.jsonweb.jose.jws.JWSSignatureCryptographicAlgorithm;
 
@@ -60,7 +60,7 @@ public abstract class SHAwithRSAJWSCryptographicAlgorithm extends JWSSignatureCr
 	protected void validateSignatureKey(Key key) {
 		// TODO Auto-generated method stub
 		super.validateSignatureKey(key);
-		PreConditions.checkArgument(key instanceof RSAPrivateKey, "A RSA Private Key Signature key is required.");
+		Preconditions.checkArgument(key instanceof RSAPrivateKey, "A RSA Private Key Signature key is required.");
 		validateKeyLength(key);
 	}
 
@@ -71,12 +71,12 @@ public abstract class SHAwithRSAJWSCryptographicAlgorithm extends JWSSignatureCr
 	protected void validateVerificationKey(Key key) {
 		// TODO Auto-generated method stub
 		super.validateVerificationKey(key);
-		PreConditions.checkArgument(key instanceof RSAPublicKey, "A RSA Public Key Signature key is required.");
+		Preconditions.checkArgument(key instanceof RSAPublicKey, "A RSA Public Key Signature key is required.");
 		validateKeyLength(key);
 	}
 
 	protected void validateKeyLength(final Key key) {
-		PreConditions.checkState(key.getEncoded().length * 8 >= MINIMUM_KEY_BIT_LENGTH, "A key of size " + MINIMUM_KEY_BIT_LENGTH + " bits or larger MUST be used with these algorithms. Please see Section 3.2 of the RFC 7518 - JWA Specification.");
+		Preconditions.checkState(key.getEncoded().length * 8 >= MINIMUM_KEY_BIT_LENGTH, "A key of size " + MINIMUM_KEY_BIT_LENGTH + " bits or larger MUST be used with these algorithms. Please see Section 3.2 of the RFC 7518 - JWA Specification.");
 	}
 
 	public static final class SHA256withRSAJWSCryptographicAlgorithm extends SHAwithRSAJWSCryptographicAlgorithm {

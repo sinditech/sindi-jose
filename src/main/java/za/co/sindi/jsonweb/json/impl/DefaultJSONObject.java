@@ -6,7 +6,7 @@ package za.co.sindi.jsonweb.json.impl;
 import java.util.Set;
 
 import net.sf.json.JSONNull;
-import za.co.sindi.common.utils.PreConditions;
+import za.co.sindi.commons.utils.Preconditions;
 import za.co.sindi.jsonweb.json.JSONArray;
 import za.co.sindi.jsonweb.json.JSONObject;
 
@@ -24,7 +24,7 @@ public class DefaultJSONObject implements JSONObject {
 	 */
 	public DefaultJSONObject(net.sf.json.JSONObject jsonObject) {
 		super();
-		PreConditions.checkArgument(jsonObject != null, "JSONObject cannot be null.");
+		Preconditions.checkArgument(jsonObject != null, "JSONObject cannot be null.");
 		this.jsonObject = jsonObject;
 	}
 
@@ -160,7 +160,7 @@ public class DefaultJSONObject implements JSONObject {
 	 */
 	public boolean isNull(String name) {
 		// TODO Auto-generated method stub
-		PreConditions.checkArgument(containsKey(name), "JSON attribute '" + name + "' doesn't exist.");
+		Preconditions.checkArgument(containsKey(name), "JSON attribute '" + name + "' doesn't exist.");
 //		if (!containsKey(name)) {
 //			return true;
 //		}

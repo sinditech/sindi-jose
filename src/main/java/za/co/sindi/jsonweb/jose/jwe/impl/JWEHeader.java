@@ -8,8 +8,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 import za.co.sindi.jsonweb.jose.AbstractJOSEHeader;
-import za.co.sindi.jsonweb.jose.Constants;
-import za.co.sindi.jsonweb.jose.JOSEHeader;
+import za.co.sindi.jsonweb.jose.JOSEConstants;
 import za.co.sindi.jsonweb.jose.jwe.CompressionAlgorithm;
 import za.co.sindi.jsonweb.jose.jwe.EncryptionAlgorithm;
 import za.co.sindi.jsonweb.jose.jwe.JWEAlgorithm;
@@ -22,25 +21,25 @@ import za.co.sindi.jsonweb.json.JSONObjectBuilder;
  * @since 12 May 2016
  *
  */
-public class JWEHeader extends AbstractJOSEHeader<JWEAlgorithm> implements JWEJOSEHeader, JOSEHeader<JWEAlgorithm> {
+public class JWEHeader extends AbstractJOSEHeader<JWEAlgorithm> implements JWEJOSEHeader {
 
 	private static final Set<String> REGISTERED_HEADER_NAMES;
 	
 	static {
 		Set<String> registeredHeaderNames = new HashSet<String>();
-		registeredHeaderNames.add(Constants.JOSE_HEADER_ALGORITHM);
+		registeredHeaderNames.add(JOSEConstants.JOSE_HEADER_ALGORITHM);
 		registeredHeaderNames.add(JWEConstants.JWE_HEADER_ENCRYPTION_ALGORITHM);
 		registeredHeaderNames.add(JWEConstants.JWE_HEADER_COMPRESSION_ALGORITHM);
-		registeredHeaderNames.add(Constants.JOSE_HEADER_JWK_SET_URL);
-		registeredHeaderNames.add(Constants.JOSE_HEADER_JWK);
-		registeredHeaderNames.add(Constants.JOSE_HEADER_KEY_ID);
-		registeredHeaderNames.add(Constants.JOSE_HEADER_X509_URL);
-		registeredHeaderNames.add(Constants.JOSE_HEADER_X509_CERTIFICATE_CHAIN);
-		registeredHeaderNames.add(Constants.JOSE_HEADER_X509_CERTIIFICATE_SHA1_THUMBPRINT);
-		registeredHeaderNames.add(Constants.JOSE_HEADER_X509_CERTIFICATE_SHA256_THUMBPRINT);
-		registeredHeaderNames.add(Constants.JOSE_HEADER_TYPE);
-		registeredHeaderNames.add(Constants.JOSE_HEADER_CONTENT_TYPE);
-		registeredHeaderNames.add(Constants.JOSE_HEADER_CRITICAL);
+		registeredHeaderNames.add(JOSEConstants.JOSE_HEADER_JWK_SET_URL);
+		registeredHeaderNames.add(JOSEConstants.JOSE_HEADER_JWK);
+		registeredHeaderNames.add(JOSEConstants.JOSE_HEADER_KEY_ID);
+		registeredHeaderNames.add(JOSEConstants.JOSE_HEADER_X509_URL);
+		registeredHeaderNames.add(JOSEConstants.JOSE_HEADER_X509_CERTIFICATE_CHAIN);
+		registeredHeaderNames.add(JOSEConstants.JOSE_HEADER_X509_CERTIIFICATE_SHA1_THUMBPRINT);
+		registeredHeaderNames.add(JOSEConstants.JOSE_HEADER_X509_CERTIFICATE_SHA256_THUMBPRINT);
+		registeredHeaderNames.add(JOSEConstants.JOSE_HEADER_TYPE);
+		registeredHeaderNames.add(JOSEConstants.JOSE_HEADER_CONTENT_TYPE);
+		registeredHeaderNames.add(JOSEConstants.JOSE_HEADER_CRITICAL);
 		
 		REGISTERED_HEADER_NAMES = Collections.unmodifiableSet(registeredHeaderNames);
 	}
@@ -96,7 +95,10 @@ public class JWEHeader extends AbstractJOSEHeader<JWEAlgorithm> implements JWEJO
 	protected void populateJSONObject(JSONObjectBuilder jsonObjectBuilder) {
 		// TODO Auto-generated method stub
 //		super.populateJSONObject(jsonObjectBuilder);
-		jsonObjectBuilder.add(JWEConstants.JWE_HEADER_ENCRYPTION_ALGORITHM, encryptionAlgorithm.getJwaAlgorithmName());
+		if (encryptionAlgorithm != null) {
+			jsonObjectBuilder.add(JWEConstants.JWE_HEADER_ENCRYPTION_ALGORITHM, encryptionAlgorithm.getJwaAlgorithmName());
+		}
+		
 		if (compressionAlgorithm != null) {
 			jsonObjectBuilder.add(JWEConstants.JWE_HEADER_COMPRESSION_ALGORITHM, compressionAlgorithm.toString());
 		}

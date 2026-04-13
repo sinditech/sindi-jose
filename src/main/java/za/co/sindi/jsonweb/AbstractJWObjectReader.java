@@ -3,7 +3,7 @@
  */
 package za.co.sindi.jsonweb;
 
-import za.co.sindi.common.utils.PreConditions;
+import za.co.sindi.commons.utils.Preconditions;
 import za.co.sindi.jsonweb.json.JSONObject;
 
 /**
@@ -19,8 +19,8 @@ public abstract class AbstractJWObjectReader<T extends JWObject> implements JWOb
 	@Override
 	public T readObject(JSONObject jsonObject) throws Exception {
 		// TODO Auto-generated method stub
-		PreConditions.checkArgument(jsonObject != null, "No JSON object was provided.");
-//		PreConditions.checkState(jsonObject.containsKey(Constants.JOSE_HEADER_ALGORITHM) && !jsonObject.isNull(Constants.JOSE_HEADER_ALGORITHM), "No JOSE parameter '" + Constants.JOSE_HEADER_ALGORITHM + "' found.");
+		Preconditions.checkArgument(jsonObject != null, "No JSON object was provided.");
+//		Preconditions.checkState(jsonObject.containsKey(JOSEConstants.JOSE_HEADER_ALGORITHM) && !jsonObject.isNull(JOSEConstants.JOSE_HEADER_ALGORITHM), "No JOSE parameter '" + JOSEConstants.JOSE_HEADER_ALGORITHM + "' found.");
 		
 		return readObjectFully(jsonObject);
 	}

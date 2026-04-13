@@ -5,11 +5,11 @@ package za.co.sindi.jsonweb.jose.jws;
 
 import java.security.Key;
 
-import za.co.sindi.codec.Strings;
-import za.co.sindi.common.utils.PreConditions;
+import za.co.sindi.commons.utils.Preconditions;
 import za.co.sindi.jsonweb.jose.jws.impl.DefaultJWSObjectReader;
 import za.co.sindi.jsonweb.json.JSONObject;
 import za.co.sindi.jsonweb.util.JSONUtils;
+import za.co.sindi.jsonweb.util.Strings;
 
 /**
  * @author Bienfait Sindi
@@ -25,7 +25,7 @@ public abstract class JWSJSONSerialization extends JWSSerialization {
 	 */
 	protected JWSJSONSerialization(JWSPayload jwsPayload) {
 		super();
-		PreConditions.checkArgument(jwsPayload != null, "No JWS Payload was provided.");
+		Preconditions.checkArgument(jwsPayload != null, "No JWS Payload was provided.");
 		this.jwsPayload = jwsPayload;
 	}
 	
@@ -38,7 +38,7 @@ public abstract class JWSJSONSerialization extends JWSSerialization {
 				jwsJOSEHeader = jwsObjectReader.readObject(mergedJSONObject);
 			}
 			
-			PreConditions.checkState(jwsJOSEHeader.getAlgorithm() != null, "No JWS Algorithm was found.");
+			Preconditions.checkState(jwsJOSEHeader.getAlgorithm() != null, "No JWS Algorithm was found.");
 			return JWSAlgorithm.NONE.equals(jwsJOSEHeader.getAlgorithm()) ? "" : Strings.asASCIIString(generateJwsSignature(JWSUtils.generateJwsSigningInput(jwsJOSEHeader, jwsPayload), key, jwsJOSEHeader.getAlgorithm()));
 		} catch (Exception e) {
 			// TODO Auto-generated catch block

@@ -16,8 +16,6 @@ import za.co.sindi.jsonweb.jose.jwa.Algorithm;
  */
 public interface JWKObjectBuilder<T extends JWK, B extends JWKObjectBuilder<T, B>> extends JWObjectBuilder<T> {
 	
-//	public B setKeyType(final KeyType keyType);
-	
 	public B setPublicKeyUse(final PublicKeyUse publicKeyUse);
 
 	public B addKeyOperation(final KeyOperation keyOperation);

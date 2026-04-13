@@ -3,9 +3,7 @@
  */
 package za.co.sindi.jsonweb;
 
-import za.co.sindi.codec.exception.DecodingException;
-import za.co.sindi.codec.exception.EncodingException;
-import za.co.sindi.common.utils.Strings;
+import za.co.sindi.commons.utils.Strings;
 import za.co.sindi.jsonweb.util.Base64URLUtils;
 
 /**
@@ -20,9 +18,8 @@ public class Base64URLBytes implements Base64URL<byte[]> {
 	
 	/**
 	 * @param value
-	 * @throws EncodingException 
 	 */
-	public Base64URLBytes(byte[] value) throws EncodingException {
+	public Base64URLBytes(byte[] value) {
 		super();
 		this.value = value;
 		if (value != null) {
@@ -32,9 +29,8 @@ public class Base64URLBytes implements Base64URL<byte[]> {
 
 	/**
 	 * @param jsonValue
-	 * @throws DecodingException 
 	 */
-	public Base64URLBytes(String jsonValue) throws DecodingException {
+	public Base64URLBytes(String jsonValue) {
 		super();
 		this.jsonValue = jsonValue;
 		if (!Strings.isNullOrEmpty(jsonValue)) {

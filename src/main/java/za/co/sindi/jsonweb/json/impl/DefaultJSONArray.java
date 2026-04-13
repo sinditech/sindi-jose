@@ -3,7 +3,7 @@
  */
 package za.co.sindi.jsonweb.json.impl;
 
-import za.co.sindi.common.utils.PreConditions;
+import za.co.sindi.commons.utils.Preconditions;
 import za.co.sindi.jsonweb.json.JSONArray;
 import za.co.sindi.jsonweb.json.JSONObject;
 
@@ -21,7 +21,7 @@ public class DefaultJSONArray implements JSONArray {
 	 */
 	public DefaultJSONArray(net.sf.json.JSONArray jsonArray) {
 		super();
-		PreConditions.checkArgument(jsonArray != null, "JSONArray may not be null.");
+		Preconditions.checkArgument(jsonArray != null, "JSONArray may not be null.");
 		this.jsonArray = jsonArray;
 	}
 

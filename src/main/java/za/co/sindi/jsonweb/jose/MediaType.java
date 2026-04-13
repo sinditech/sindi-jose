@@ -5,8 +5,8 @@ package za.co.sindi.jsonweb.jose;
 
 import java.util.regex.Pattern;
 
-import za.co.sindi.common.utils.PreConditions;
-import za.co.sindi.common.utils.Strings;
+import za.co.sindi.commons.utils.Preconditions;
+import za.co.sindi.commons.utils.Strings;
 
 /**
  * @author Bienfait Sindi
@@ -49,7 +49,7 @@ public class MediaType {
 	 */
 	private MediaType(String type, String subType, String parameters) {
 		super();
-		PreConditions.checkArgument(!Strings.isNullOrEmpty(subType), "A media subtype is required.");
+		Preconditions.checkArgument(!Strings.isNullOrEmpty(subType), "A media subtype is required.");
 		this.type = type;
 		this.subType = subType;
 		this.parameters = parameters;

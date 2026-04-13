@@ -3,12 +3,14 @@
  */
 package za.co.sindi.jsonweb.jose.jwe;
 
+import za.co.sindi.jsonweb.jose.JOSEException;
+
 /**
  * @author Bienfait Sindi
  * @since 13 April 2017
  *
  */
-public class JWESerializationException extends Exception {
+public class JWESerializationException extends JOSEException {
 
 	/**
 	 * 

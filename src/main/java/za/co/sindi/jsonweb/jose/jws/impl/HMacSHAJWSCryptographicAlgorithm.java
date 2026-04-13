@@ -16,9 +16,9 @@ import java.util.Arrays;
 import javax.crypto.Mac;
 import javax.crypto.SecretKey;
 
-import za.co.sindi.common.utils.PreConditions;
-import za.co.sindi.jsonweb.jose.jws.JWSAlgorithm;
+import za.co.sindi.commons.utils.Preconditions;
 import za.co.sindi.jsonweb.jose.jws.AbstractJWSCryptographicAlgorithm;
+import za.co.sindi.jsonweb.jose.jws.JWSAlgorithm;
 
 /**
  * @author Bienfait Sindi
@@ -64,9 +64,9 @@ public abstract class HMacSHAJWSCryptographicAlgorithm extends AbstractJWSCrypto
 	}
 	
 	private void validateKey(final Key key) {
-		PreConditions.checkArgument(key != null, "A MAC key is required.");
-		PreConditions.checkArgument(key instanceof SecretKey, "A MAC Secret key is required.");
-		PreConditions.checkState(key.getEncoded().length * 8 >= miminumKeyLength, "A key of the same size as the hash output (for instance, 256 bits for \"HS256\") or larger MUST be used with this algorithm. Please see Section 3.2 of the RFC 7518 - JWA Specification.");
+		Preconditions.checkArgument(key != null, "A MAC key is required.");
+		Preconditions.checkArgument(key instanceof SecretKey, "A MAC Secret key is required.");
+		Preconditions.checkState(key.getEncoded().length * 8 >= miminumKeyLength, "A key of the same size as the hash output (for instance, 256 bits for \"HS256\") or larger MUST be used with this algorithm. Please see Section 3.2 of the RFC 7518 - JWA Specification.");
 	}
 
 	/* (non-Javadoc)

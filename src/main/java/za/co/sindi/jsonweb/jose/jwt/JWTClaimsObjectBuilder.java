@@ -4,7 +4,7 @@
 package za.co.sindi.jsonweb.jose.jwt;
 
 import za.co.sindi.jsonweb.JWObjectBuilder;
-import za.co.sindi.jsonweb.NumericDate;
+import za.co.sindi.jsonweb.NumericInstant;
 import za.co.sindi.jsonweb.StringOrURI;
 
 /**
@@ -18,11 +18,11 @@ public interface JWTClaimsObjectBuilder extends JWObjectBuilder<JWTClaims> {
 	
 	public JWTClaimsObjectBuilder setSubject(final StringOrURI subject);
 	
-	public JWTClaimsObjectBuilder setExpirationTime(final NumericDate expirationTime);
+	public JWTClaimsObjectBuilder setExpirationTime(final NumericInstant expirationTime);
 	
-	public JWTClaimsObjectBuilder setNotBefore(final NumericDate notBefore);
+	public JWTClaimsObjectBuilder setNotBefore(final NumericInstant notBefore);
 	
-	public JWTClaimsObjectBuilder setIssuedAt(final NumericDate issuedAt);
+	public JWTClaimsObjectBuilder setIssuedAt(final NumericInstant issuedAt);
 	
 	public JWTClaimsObjectBuilder setJwtID(final String jwtID);
 }

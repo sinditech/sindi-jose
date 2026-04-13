@@ -13,8 +13,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import za.co.sindi.common.utils.PreConditions;
-import za.co.sindi.common.utils.Strings;
+import za.co.sindi.commons.utils.Preconditions;
+import za.co.sindi.commons.utils.Strings;
 import za.co.sindi.jsonweb.AbstractJWObject;
 import za.co.sindi.jsonweb.jose.jwa.Algorithm;
 import za.co.sindi.jsonweb.jose.jwa.JWAConstants;
@@ -56,27 +56,27 @@ public abstract class AbstractJOSEHeader<JWA extends Algorithm> extends Abstract
 		JSONBuilderFactory factory = new DefaultJSONBuilderFactory();
 		JSONObjectBuilder jsonObjectBuilder = factory.createJSONObjectBuilder();
 		if (getAlgorithm() != null) {
-			jsonObjectBuilder.add(Constants.JOSE_HEADER_ALGORITHM, getAlgorithm().getJwaAlgorithmName());
+			jsonObjectBuilder.add(JOSEConstants.JOSE_HEADER_ALGORITHM, getAlgorithm().getJwaAlgorithmName());
 		}
 		
 		if (getJWKSetURI() != null) {
-			jsonObjectBuilder.add(Constants.JOSE_HEADER_JWK_SET_URL, getJWKSetURI().toString());
+			jsonObjectBuilder.add(JOSEConstants.JOSE_HEADER_JWK_SET_URL, getJWKSetURI().toString());
 		}
 		
 		if (getJSONWebKey() != null) {
-			jsonObjectBuilder.add(Constants.JOSE_HEADER_JWK, getJSONWebKey().toJSONObject());
+			jsonObjectBuilder.add(JOSEConstants.JOSE_HEADER_JWK, getJSONWebKey().toJSONObject());
 		}
 		
 		if (getKeyId() != null) {
 //			if (getJSONWebKey() != null) {
-//				PreConditions.checkState(getJSONWebKey().getKeyId().equals(getKeyId()), "The Key ID '" + getKeyId() + "' does not match with the JWK key ID '" + getJSONWebKey().getKeyId() + "'.");
+//				Preconditions.checkState(getJSONWebKey().getKeyId().equals(getKeyId()), "The Key ID '" + getKeyId() + "' does not match with the JWK key ID '" + getJSONWebKey().getKeyId() + "'.");
 //			}
 			
-			jsonObjectBuilder.add(Constants.JOSE_HEADER_KEY_ID, getKeyId());
+			jsonObjectBuilder.add(JOSEConstants.JOSE_HEADER_KEY_ID, getKeyId());
 		}
 		
 		if (getX509URI() != null) {
-			jsonObjectBuilder.add(Constants.JOSE_HEADER_X509_URL, getX509URI());
+			jsonObjectBuilder.add(JOSEConstants.JOSE_HEADER_X509_URL, getX509URI());
 		}
 		
 		X509Certificate[] x509CertificateChains = getX509CertificateChains();
@@ -86,28 +86,28 @@ public abstract class AbstractJOSEHeader<JWA extends Algorithm> extends Abstract
 				jsonArrayBuilder.add(X509CertificateUtils.base64Encode(x509CertificateChain));
 			}
 			
-			jsonObjectBuilder.add(Constants.JOSE_HEADER_X509_CERTIFICATE_CHAIN, jsonArrayBuilder);
+			jsonObjectBuilder.add(JOSEConstants.JOSE_HEADER_X509_CERTIFICATE_CHAIN, jsonArrayBuilder);
 		}
 		
 		String x509SHA1Thumbprint = getX509CertificateSHA1Thumbprint();
 		if (x509SHA1Thumbprint != null) {
-			jsonObjectBuilder.add(Constants.JOSE_HEADER_X509_CERTIIFICATE_SHA1_THUMBPRINT, x509SHA1Thumbprint);
+			jsonObjectBuilder.add(JOSEConstants.JOSE_HEADER_X509_CERTIIFICATE_SHA1_THUMBPRINT, x509SHA1Thumbprint);
 		}
 		
 		String x509SHA256Thumbprint = getX509CertificateSHA256Thumbprint();
 		if (x509SHA256Thumbprint != null) {
-			jsonObjectBuilder.add(Constants.JOSE_HEADER_X509_CERTIFICATE_SHA256_THUMBPRINT, x509SHA256Thumbprint);
+			jsonObjectBuilder.add(JOSEConstants.JOSE_HEADER_X509_CERTIFICATE_SHA256_THUMBPRINT, x509SHA256Thumbprint);
 		}
 		
 		if (getType() != null) {
-//			jsonObjectBuilder.add(Constants.JOSE_HEADER_TYPE, getType().getMediaTypeAsString(true));
+//			jsonObjectBuilder.add(JOSEConstants.JOSE_HEADER_TYPE, getType().getMediaTypeAsString(true));
 			if (!JWAConstants.JWS_NONE.equals(getAlgorithm().getJwaAlgorithmName())) {
-				jsonObjectBuilder.add(Constants.JOSE_HEADER_TYPE, getType().getMediaTypeAsString(true));
+				jsonObjectBuilder.add(JOSEConstants.JOSE_HEADER_TYPE, getType().getMediaTypeAsString(true));
 			}
 		}
 		
 		if (getContentType() != null) {
-			jsonObjectBuilder.add(Constants.JOSE_HEADER_CONTENT_TYPE, getContentType().getMediaTypeAsString(true));
+			jsonObjectBuilder.add(JOSEConstants.JOSE_HEADER_CONTENT_TYPE, getContentType().getMediaTypeAsString(true));
 		}
 		
 		String[] criticalHeaders = getCriticalHeaders();
@@ -117,7 +117,7 @@ public abstract class AbstractJOSEHeader<JWA extends Algorithm> extends Abstract
 				jsonArrayBuilder.add(criticalHeader);
 			}
 			
-			jsonObjectBuilder.add(Constants.JOSE_HEADER_CRITICAL, jsonArrayBuilder);
+			jsonObjectBuilder.add(JOSEConstants.JOSE_HEADER_CRITICAL, jsonArrayBuilder);
 		}
 		
 		populateJSONObject(jsonObjectBuilder);
@@ -152,7 +152,6 @@ public abstract class AbstractJOSEHeader<JWA extends Algorithm> extends Abstract
 	@Override
 	public URI getJWKSetURI() {
 		// TODO Auto-generated method stub
-//		return (URI) getParameter(Constants.JOSE_HEADER_JWK_SET_URL);
 		return jwkSetURI;
 	}
 
@@ -163,11 +162,10 @@ public abstract class AbstractJOSEHeader<JWA extends Algorithm> extends Abstract
 	public void setJWKSetURI(URI jwkSetURI) {
 		// TODO Auto-generated method stub
 		if (jwkSetURI != null) {
-			PreConditions.checkSate(URLUtils.exists(jwkSetURI), "JWK Set URI " + jwkSetURI.toString() + " does not exist.");
-			PreConditions.checkState("https".equalsIgnoreCase(jwkSetURI.getScheme()), "JWK Set URI " + jwkSetURI.toString() + " is not a secured HTTP protocol https.");
+			Preconditions.checkSate(URLUtils.exists(jwkSetURI), "JWK Set URI " + jwkSetURI.toString() + " does not exist.");
+			Preconditions.checkState("https".equalsIgnoreCase(jwkSetURI.getScheme()), "JWK Set URI " + jwkSetURI.toString() + " is not a secured HTTP protocol https.");
 		}
 		
-//		setParameter(Constants.JOSE_HEADER_JWK_SET_URL, jwkSetURI);
 		this.jwkSetURI = jwkSetURI;
 	}
 
@@ -177,7 +175,6 @@ public abstract class AbstractJOSEHeader<JWA extends Algorithm> extends Abstract
 	@Override
 	public PublicJWK getJSONWebKey() {
 		// TODO Auto-generated method stub
-//		return (PublicJWK) getParameter(Constants.JOSE_HEADER_JWK);
 		return jsonWebKey;
 	}
 
@@ -187,7 +184,6 @@ public abstract class AbstractJOSEHeader<JWA extends Algorithm> extends Abstract
 //	@Override
 	public void setJSONWebKey(PublicJWK jsonWebKey) {
 		// TODO Auto-generated method stub
-//		setParameter(Constants.JOSE_HEADER_JWK, jsonWebKey);
 		this.jsonWebKey = jsonWebKey;
 	}
 
@@ -197,7 +193,6 @@ public abstract class AbstractJOSEHeader<JWA extends Algorithm> extends Abstract
 	@Override
 	public String getKeyId() {
 		// TODO Auto-generated method stub
-//		return (String) getParameter(Constants.JOSE_HEADER_KEY_ID);
 		return keyId;
 	}
 
@@ -207,9 +202,8 @@ public abstract class AbstractJOSEHeader<JWA extends Algorithm> extends Abstract
 //	@Override
 	public void setKeyId(String keyId) {
 		// TODO Auto-generated method stub
-//		setParameter(Constants.JOSE_HEADER_KEY_ID, keyId);
 		if (keyId != null) {
-			PreConditions.checkArgument(!keyId.trim().isEmpty(), "A key ID must not be empty.");
+			Preconditions.checkArgument(!keyId.trim().isEmpty(), "A key ID must not be empty.");
 		}
 		
 		this.keyId = keyId;
@@ -221,7 +215,6 @@ public abstract class AbstractJOSEHeader<JWA extends Algorithm> extends Abstract
 	@Override
 	public URI getX509URI() {
 		// TODO Auto-generated method stub
-//		return (URI) getParameter(Constants.JOSE_HEADER_X509_URL);
 		return x509URI;
 	}
 
@@ -232,10 +225,9 @@ public abstract class AbstractJOSEHeader<JWA extends Algorithm> extends Abstract
 	public void setX590URI(URI x509URI) {
 		// TODO Auto-generated method stub
 		if (x509URI != null) {
-			PreConditions.checkSate(URLUtils.exists(x509URI), "X.509 URI " + x509URI.toString() + " does not exist.");
-			PreConditions.checkState("https".equalsIgnoreCase(x509URI.getScheme()), "X.509 URI " + x509URI.toString() + " is not a secured HTTP protocol https.");
+			Preconditions.checkSate(URLUtils.exists(x509URI), "X.509 URI " + x509URI.toString() + " does not exist.");
+			Preconditions.checkState("https".equalsIgnoreCase(x509URI.getScheme()), "X.509 URI " + x509URI.toString() + " is not a secured HTTP protocol https.");
 		}
-//		setParameter(Constants.JOSE_HEADER_X509_URL, x509URI);
 		this.x509URI = x509URI;
 	}
 
@@ -246,16 +238,12 @@ public abstract class AbstractJOSEHeader<JWA extends Algorithm> extends Abstract
 	public void addX509Certificate(X509Certificate x509Certificate) {
 		// TODO Auto-generated method stub
 		if (x509Certificate != null) {
-//			@SuppressWarnings("unchecked")
-//			List<X509Certificate> x509CertificateChains = (List<X509Certificate>) getParameter(Constants.JOSE_HEADER_X509_CERTIFICATE_CHAIN);
 			if (x509CertificateChains == null) {
 				x509CertificateChains = new ArrayList<X509Certificate>();
 			}
 			
 			x509CertificateChains.add(x509Certificate);
-		} /* else {
-			setParameter(Constants.JOSE_HEADER_X509_CERTIFICATE_CHAIN, null);
-		} */
+		}
 	}
 
 	/* (non-Javadoc)
@@ -264,8 +252,6 @@ public abstract class AbstractJOSEHeader<JWA extends Algorithm> extends Abstract
 	@Override
 	public X509Certificate[] getX509CertificateChains() {
 		// TODO Auto-generated method stub
-//		@SuppressWarnings("unchecked")
-//		List<X509Certificate> x509CertificateChains = (List<X509Certificate>) getParameter(Constants.JOSE_HEADER_X509_CERTIFICATE_CHAIN);
 		if (x509CertificateChains != null) {
 			return x509CertificateChains.toArray(new X509Certificate[x509CertificateChains.size()]);
 		}
@@ -295,7 +281,6 @@ public abstract class AbstractJOSEHeader<JWA extends Algorithm> extends Abstract
 	@Override
 	public String getX509CertificateSHA1Thumbprint() {
 		// TODO Auto-generated method stub
-//		return (String) getParameter(Constants.JOSE_HEADER_X509_CERTIIFICATE_SHA1_THUMBPRINT);
 		return x509CertificateSHA1Thumbprint;
 	}
 
@@ -305,7 +290,6 @@ public abstract class AbstractJOSEHeader<JWA extends Algorithm> extends Abstract
 //	@Override
 	public void setX509CertificateSHA1Thumbprint(String x509CertificateSHA1Thumbprint) {
 		// TODO Auto-generated method stub
-//		setParameter(Constants.JOSE_HEADER_X509_CERTIIFICATE_SHA1_THUMBPRINT, x509CertificateSHA1Thumbprint);
 		this.x509CertificateSHA1Thumbprint = x509CertificateSHA1Thumbprint;
 	}
 
@@ -315,7 +299,6 @@ public abstract class AbstractJOSEHeader<JWA extends Algorithm> extends Abstract
 	@Override
 	public String getX509CertificateSHA256Thumbprint() {
 		// TODO Auto-generated method stub
-//		return (String) getParameter(Constants.JOSE_HEADER_X509_CERTIFICATE_SHA256_THUMBPRINT);
 		return x509CertificateSHA256Thumbprint;
 	}
 
@@ -325,7 +308,6 @@ public abstract class AbstractJOSEHeader<JWA extends Algorithm> extends Abstract
 //	@Override
 	public void setX509CertificateSHA256Thumbprint(String x509CertificateSHA256Thumbprint) {
 		// TODO Auto-generated method stub
-//		setParameter(Constants.JOSE_HEADER_X509_CERTIFICATE_SHA256_THUMBPRINT, x509CertificateSHA256Thumbprint);
 		this.x509CertificateSHA256Thumbprint = x509CertificateSHA256Thumbprint;
 	}
 
@@ -335,7 +317,6 @@ public abstract class AbstractJOSEHeader<JWA extends Algorithm> extends Abstract
 	@Override
 	public MediaType getType() {
 		// TODO Auto-generated method stub
-//		return (MediaType) getParameter(Constants.JOSE_HEADER_TYPE);
 		return type;
 	}
 
@@ -345,7 +326,6 @@ public abstract class AbstractJOSEHeader<JWA extends Algorithm> extends Abstract
 //	@Override
 	public void setType(MediaType type) {
 		// TODO Auto-generated method stub
-//		setParameter(Constants.JOSE_HEADER_TYPE, type);
 		this.type = type;
 	}
 
@@ -355,7 +335,6 @@ public abstract class AbstractJOSEHeader<JWA extends Algorithm> extends Abstract
 	@Override
 	public MediaType getContentType() {
 		// TODO Auto-generated method stub
-//		return (MediaType) getParameter(Constants.JOSE_HEADER_CONTENT_TYPE);
 		return contentType;
 	}
 
@@ -365,7 +344,6 @@ public abstract class AbstractJOSEHeader<JWA extends Algorithm> extends Abstract
 //	@Override
 	public void setContentType(MediaType contentType) {
 		// TODO Auto-generated method stub
-//		setParameter(Constants.JOSE_HEADER_CONTENT_TYPE, contentType);
 		this.contentType = contentType;
 	}
 
@@ -376,7 +354,7 @@ public abstract class AbstractJOSEHeader<JWA extends Algorithm> extends Abstract
 	public void addCriticalHeader(String criticalHeader) {
 		// TODO Auto-generated method stub
 		if (!Strings.isNullOrEmpty(criticalHeader)) {
-			PreConditions.checkArgument(!getRegisteredHeaderNames().contains(criticalHeader), "Header parameter name '" + criticalHeader + "' is invalid (see paragraph 4.1.11 of RFC 7515 for clarity).");
+			Preconditions.checkArgument(!getRegisteredHeaderNames().contains(criticalHeader), "Header parameter name '" + criticalHeader + "' is invalid (see paragraph 4.1.11 of RFC 7515 for clarity).");
 			if (criticalHeaders == null) {
 				criticalHeaders = new LinkedHashSet<>();
 			}
@@ -415,7 +393,5 @@ public abstract class AbstractJOSEHeader<JWA extends Algorithm> extends Abstract
 		}
 	}
 	
-	protected void populateJSONObject(final JSONObjectBuilder jsonObjectBuilder) {
-		
-	}
+	protected void populateJSONObject(final JSONObjectBuilder jsonObjectBuilder) {}
 }
